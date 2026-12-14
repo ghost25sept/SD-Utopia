@@ -1,0 +1,18 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+.prisma/
+
+# Local secrets, backups, and generated files
+.env.local
+.env.*.local
+*.dump
+*.sql
+backups/
+Thumbs.db
