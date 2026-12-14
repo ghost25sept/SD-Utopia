@@ -1,0 +1,16 @@
+{
+  "name": "sd-utopia",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm run dev -w @sd-utopia/api\" \"npm run dev -w @sd-utopia/web\"",
+    "build": "npm run build -w @sd-utopia/shared && npm run build -w @sd-utopia/api && npm run build -w @sd-utopia/web",
+    "typecheck": "npm run typecheck -w @sd-utopia/shared && npm run typecheck -w @sd-utopia/api && npm run typecheck -w @sd-utopia/web",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:studio": "prisma studio"
+  },
+  "devDependencies": {"concurrently": "^9.1.2", "prisma": "^6.0.0", "typescript": "^5.7.2"},
+  "dependencies": {"@prisma/client": "^6.0.0"}
+}
