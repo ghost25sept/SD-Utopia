@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sd-utopia-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sd-utopia_dev
+      POSTGRES_USER: sd-utopia_dev
+      POSTGRES_PASSWORD: change_me_local_only
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - sd-utopia_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sd-utopia_dev -d sd-utopia_dev"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  sd-utopia_pgdata:
